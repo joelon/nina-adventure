@@ -479,6 +479,7 @@ var si=0,B=document.body;
 function nextBtn(){return '<button class="btn" onclick="next()">Next →</button>'}
 function fr(){hide();$("petition").style.display="flex"}
 function signAgreement(){
+  startBackgroundSong();
   $("petition").style.display="none";
   say(L.go,'<button class="btn" onclick="goBeach()">Allons-y 🚗</button>');
 }
@@ -618,23 +619,13 @@ function yes(){
 function startBackgroundSong() {
     if (window.ninaBackgroundAudio) return;
 
-    var player = document.createElement("iframe");
+    window.ninaBackgroundAudio = new Audio("./background-song.mp3");
+    window.ninaBackgroundAudio.loop = true;
+    window.ninaBackgroundAudio.volume = 0.5;
 
-    player.src =
-        "https://www.youtube-nocookie.com/embed/DmNfT-B7nlA?autoplay=1&loop=1&playlist=DmNfT-B7nlA&controls=0&playsinline=1";
-
-    player.style.position = "fixed";
-    player.style.left = "-500px";
-    player.style.width = "200px";
-    player.style.height = "200px";
-    player.style.opacity = "0";
-    player.style.pointerEvents = "none";
-
-    player.allow = "autoplay; encrypted-media";
-    player.id = "ninaBackgroundAudio";
-
-    document.body.appendChild(player);
-    window.ninaBackgroundAudio = player;
+    window.ninaBackgroundAudio.play().catch(function(error) {
+        console.log("Music playback failed:", error);
+    });
 }
 </script>
 </body>
