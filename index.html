@@ -485,8 +485,7 @@ function signAgreement(){
 function startIntro(){si=0;say(intro[0],nextBtn())}
 setTimeout(startIntro,700);
 function next(){
-  startBackgroundSong();
-
+  
   if(si>=intro.length-1){fr();return}
   si++;say(intro[si],nextBtn());
 }
@@ -619,13 +618,23 @@ function yes(){
 function startBackgroundSong() {
     if (window.ninaBackgroundAudio) return;
 
-    window.ninaBackgroundAudio = new Audio("background-song.mp3");
-    window.ninaBackgroundAudio.loop = true;
-    window.ninaBackgroundAudio.volume = 0.5;
+    var player = document.createElement("iframe");
 
-    window.ninaBackgroundAudio.play().catch(error => {
-        console.log("Music playback failed:", error);
-    });
+    player.src =
+        "https://www.youtube-nocookie.com/embed/DmNfT-B7nlA?autoplay=1&loop=1&playlist=DmNfT-B7nlA&controls=0&playsinline=1";
+
+    player.style.position = "fixed";
+    player.style.left = "-500px";
+    player.style.width = "200px";
+    player.style.height = "200px";
+    player.style.opacity = "0";
+    player.style.pointerEvents = "none";
+
+    player.allow = "autoplay; encrypted-media";
+    player.id = "ninaBackgroundAudio";
+
+    document.body.appendChild(player);
+    window.ninaBackgroundAudio = player;
 }
 </script>
 </body>
