@@ -479,12 +479,13 @@ var si=0,B=document.body;
 function nextBtn(){return '<button class="btn" onclick="next()">Next →</button>'}
 function fr(){hide();$("petition").style.display="flex"}
 function signAgreement(){
+  $("petition").style.display="none";
   say("A little music for the road? Wouldn't want us getting bored on the way! 🎶");
+
   setTimeout(function(){
     startBackgroundSong();
-    $("petition").style.display="none";
     say(L.go,'<button class="btn" onclick="goBeach()">Allons-y 🚗</button>');
-  },2500);
+  },3000);
 }
 function startIntro(){si=0;say(intro[0],nextBtn())}
 setTimeout(startIntro,700);
