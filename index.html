@@ -478,14 +478,18 @@ function hide(){clearInterval(typing);typing=null;cur=null;$("bub").style.displa
 var si=0,B=document.body;
 function nextBtn(){return '<button class="btn" onclick="next()">Next →</button>'}
 function fr(){hide();$("petition").style.display="flex"}
+// Runs when she taps "I'M IN!"
 function signAgreement(){
   $("petition").style.display="none";   // close the disclaimer popup
-  startBackgroundSong();                // start music right on the tap so phones allow it
-  // speech bubble with a button, she taps it to continue
+  // bubble with two buttons so she chooses
   say("A little music for the road? Wouldn't want us getting bored on the way! 🎶",
-      '<button class="btn" onclick="musicNext()">Sure! 🎶</button>');
+      '<button class="btn" onclick="musicChoice(true)">Yes please 🎶</button>'+
+      '<button class="no" onclick="musicChoice(false)">No thanks</button>');
 }
-function musicNext(){
+
+// Runs after she picks. wantsMusic is true or false
+function musicChoice(wantsMusic){
+  if(wantsMusic) startBackgroundSong();   // only starts if she said yes (and it's on her tap, so phones allow it)
   say(L.go,'<button class="btn" onclick="goBeach()">Allons-y 🚗</button>');
 }
 function startIntro(){si=0;say(intro[0],nextBtn())}
