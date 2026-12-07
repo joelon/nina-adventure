@@ -546,8 +546,8 @@ function go1(){
 function pick(me){
   var go=function(){
     var drinkLine = me
-      ? "Nina, be careful, don't spill your hot chocolate. My dad will kill me if he finds out I took his car. 🔫"
-      : "Nina, be careful, don't spill your ice cream. My dad will kill me if he finds out I took his car. 🔫";
+      ? "NINAAA, be careful, don't spill your hot chocolate. My dad will kill me if he finds out I took his car. 🔫"
+      : "NINAAA, be careful, don't spill your ice cream. My dad will kill me if he finds out I took his car. 🔫";
     if(me) say("Icecream who, I got us hot chocolate. It's too cold for ice cream!");
     setTimeout(function(){
       ride($("venue"),$("shop"),function(){
@@ -555,11 +555,11 @@ function pick(me){
       },5,drinkLine);
     },3200);
   };
-  if(me)go();else{say("YUMM IMMA GET THE SAME🍦");setTimeout(go,1600)}
+  if(me)go();else{say("YUMM IMMA GET THE SAME!!!!");setTimeout(go,1600)}
 }
 function enter(){
   hide();clearInterval(walkTimer);B.classList.add("in");
-  setTimeout(function(){say("I’ll give you one shot. Let’s see how good you are 😏",'<button class="btn" onclick="shoot()">Take the shot 🎱</button>')},1100);
+  setTimeout(function(){say("I’ll give you one shot. Let’s see how good you are ",'<button class="btn" onclick="shoot()">Take the shot 🎱</button>')},1100);
 }
 function shoot(){
   $("btns").innerHTML="";var cue=$("cue"),cb=$("cb");
