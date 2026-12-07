@@ -479,13 +479,14 @@ var si=0,B=document.body;
 function nextBtn(){return '<button class="btn" onclick="next()">Next →</button>'}
 function fr(){hide();$("petition").style.display="flex"}
 function signAgreement(){
-  $("petition").style.display="none";
-  say("A little music for the road? Wouldn't want us getting bored on the way! 🎶");
-
-  setTimeout(function(){
-    startBackgroundSong();
-    say(L.go,'<button class="btn" onclick="goBeach()">Allons-y 🚗</button>');
-  },3000);
+  $("petition").style.display="none";   // close the disclaimer popup
+  startBackgroundSong();                // start music right on the tap so phones allow it
+  // speech bubble with a button, she taps it to continue
+  say("A little music for the road? Wouldn't want us getting bored on the way! 🎶",
+      '<button class="btn" onclick="musicNext()">Sure! 🎶</button>');
+}
+function musicNext(){
+  say(L.go,'<button class="btn" onclick="goBeach()">Allons-y 🚗</button>');
 }
 function startIntro(){si=0;say(intro[0],nextBtn())}
 setTimeout(startIntro,700);
@@ -620,18 +621,17 @@ function yes(){
     c.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(c);
     setTimeout(function(el){el.remove()},6000,c)}
 }
-function startBackgroundSong() {
-    if (!window.ninaBackgroundAudio) {
-        window.ninaBackgroundAudio = new Audio(
-            "https://joelon.github.io/nina-adventure/background-song.mp3"
-        );
-        window.ninaBackgroundAudio.loop = true;
-        window.ninaBackgroundAudio.volume = 0.5;
-    }
-
-    window.ninaBackgroundAudio.play().catch(function(error) {
-        alert("Music error: " + error.name + " — " + error.message);
-    });
+function startBackgroundSong(){
+  // create the audio only once so it never doubles up
+  if(!window.ninaBackgroundAudio){
+    window.ninaBackgroundAudio=new Audio("https://joelon.github.io/nina-adventure/background-song.mp3");
+    window.ninaBackgroundAudio.loop=true;
+    window.ninaBackgroundAudio.volume=0.5;
+  }
+  // if the browser blocks it, just log it (no alert popup)
+  window.ninaBackgroundAudio.play().catch(function(err){
+    console.warn("Music blocked:",err.name);
+  });
 }
 </script>
 </body>
