@@ -617,9 +617,17 @@ function yes(){
     setTimeout(function(el){el.remove()},6000,c)}
 }
 function startBackgroundSong() {
-    if (window.ninaBackgroundAudio) return;
+    if (window.ninaBackgroundAudio) {
+        window.ninaBackgroundAudio.play().catch(function(error) {
+            console.log("Music playback failed:", error);
+        });
+        return;
+    }
 
-    window.ninaBackgroundAudio = new Audio("./background-song.mp3");
+    window.ninaBackgroundAudio = new Audio(
+        "https://joelon.github.io/nina-adventure/background-song.mp3"
+    );
+
     window.ninaBackgroundAudio.loop = true;
     window.ninaBackgroundAudio.volume = 0.5;
 
