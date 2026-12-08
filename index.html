@@ -241,7 +241,7 @@ body.dateon #rain,body.dateon #opening,body.dateon .moon,body.dateon > .layer,bo
     <li>🎉 Excessive amounts of fun.</li>
     <li>🍦 Possibly ice cream included.</li>
   </ul>
-  <p>No spoilers, no questions, just good vibes and a little adventure ahead!</p>
+  <p>No spoilers, no questions, just little adventure!</p>
   <button class="btn" onclick="signAgreement()">I'M IN! LET'S DO THIS 🚀</button>
 </div></div>
 
@@ -594,7 +594,7 @@ function pick(me){
 }
 function enter(){
   hide();clearInterval(walkTimer);B.classList.add("in");
-  setTimeout(function(){say("I’ll give you one shot. Let’s see how good you are ",'<button class="btn" onclick="shoot()">Take the shot 🎱</button>')},1100);
+  setTimeout(function(){say("I’ll give you one shot. Let’s see how good you are ",'<button class="btn" onclick="shoot()">Take the shot </button>')},1100);
 }
 function shoot(){
   $("btns").innerHTML="";var cue=$("cue"),cb=$("cb");
@@ -602,14 +602,14 @@ function shoot(){
   setTimeout(function(){cb.style.transition="transform .9s ease-out";cb.style.transform="translate(156px,-23px)"},160);
   setTimeout(function(){
     cb.style.transition="transform .7s ease-out";cb.style.transform="translate(102px,8px)";cue.style.transform="translate(0,0)";
-    say("Hehe, not as skilled as I am 😏",'<button class="btn" onclick="myShot()">My turn 🎱</button>');
+    say("Hehe, not as skilled as I am 😏",'<button class="btn" onclick="myShot()">My turn </button>');
   },1100);
 }
 function myShot(){
   hide();var ball=$("shotBall");
   ball.style.opacity="1";ball.style.transform="translate(-61px,-131px) scale(1.45)";
   setTimeout(function(){$("windowCrack").setAttribute("opacity","1")},850);
-  setTimeout(function(){say("Well… that went exactly as planned.",'<button class="btn" onclick="ask()">Anyway…</button>')},1550);
+  setTimeout(function(){say("Well… that was something, let's get outta here quickly!!!",'<button class="btn" onclick="ask()">Anyway…</button>')},1550);
 }
 function ask(){
   hide();
