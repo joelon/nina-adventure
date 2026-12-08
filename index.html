@@ -195,6 +195,17 @@ body.dateon #rain,body.dateon #opening,body.dateon .moon,body.dateon > .layer,bo
 .paper p{text-align:left;line-height:1.5}
 .paper ul{padding-left:22px;text-align:left;line-height:1.8}
 .paper input{width:100%;padding:12px;border:2px solid #d8b9a3;border-radius:10px;font:inherit;color:#49334a;margin:8px 0}
+
+/* ideas projector page */
+#ideas{display:none;position:fixed;inset:0;z-index:35;flex-direction:column;align-items:center;justify-content:safe center;padding:20px;text-align:center;overflow:auto;
+  background:radial-gradient(ellipse at 50% 30%,#4a3560,#17152f 75%)}
+.board{width:min(92vw,440px);min-height:240px;display:flex;flex:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+  background:#fdfdf8;color:#2b2150;border:8px solid #b9bcc6;border-radius:10px;box-shadow:0 0 60px #fff6c455;font-size:21px;line-height:1.5}
+.beam{width:min(80vw,380px);height:90px;flex:none;background:linear-gradient(#fff6c408,#fff6c466);clip-path:polygon(0 0,100% 0,56% 100%,44% 100%)}
+.projector{position:relative;width:90px;height:42px;flex:none;border-radius:10px;background:#8d91a3}
+.projector::before{content:"";position:absolute;left:33px;top:-8px;width:24px;height:16px;border-radius:50%;background:#fff6c4;box-shadow:0 0 18px #fff6c4}
+#ideaNav{display:none;gap:14px;align-items:center;margin-top:20px}
+#ideaNav .btn:disabled{opacity:.35}
 </style>
 </head>
 <body class="beachday opening">
@@ -311,7 +322,21 @@ body.dateon #rain,body.dateon #opening,body.dateon .moon,body.dateon > .layer,bo
   <div id="hearts"></div>
   <div id="dateIntro" class="date-copy"><div class="date-copy-main">WAITTT!! THE ADVENTURE ISN'T OVER YET!! 🎉</div><div>I saved one more surprise just for you…</div></div>
   <div id="dateQuestion" class="date-copy" style="display:none"><div class="date-copy-main">Nina, will you let me take you on an actual date? 🌹</div><div class="date-actions"><button class="yes" id="yes" onclick="yes()">OBVIOUSLY YES!! 💕</button><button class="no" id="no" onclick="no()">No</button></div><div id="dateAux" class="date-aux"></div></div>
-  <div id="dateAccepted" class="date-copy" style="display:none"><div class="date-copy-main">WOOHOOO!! SHE SAID YES!! 🎉💖</div><div>Text me and we'll pick a day and a place!</div><button class="btn" onclick="restartAdventure(event)">REPLAY OUR ADVENTURE ↻</button></div>
+  <div id="dateAccepted" class="date-copy" style="display:none"><div class="date-copy-main">WOOHOOO!! SHE SAID YES!! 🎉💖</div><div>Text me and we'll pick a day and a place!</div><button class="btn" onclick="openIdeas()">One more thing… 📽️</button></div>
+</div>
+<div id="ideas">
+  <div class="board">
+    <div id="ideaText">And here are some ideas of things we could do together… do you want to seeee? 👀</div>
+    <button class="btn" id="ideaStart" onclick="showIdea(0)" style="margin-top:16px">Show me ✨</button>
+  </div>
+  <div class="beam"></div>
+  <div class="projector"></div>
+  <div id="ideaNav">
+    <button class="btn" id="ideaBack" onclick="showIdea(ideaAt-1)">← Back</button>
+    <span id="ideaCount"></span>
+    <button class="btn" id="ideaNext" onclick="showIdea(ideaAt+1)">Next →</button>
+  </div>
+  <button class="no" onclick="restartAdventure(event)" style="margin-top:16px">Replay ↻</button>
 </div>
 <div id="bub" onclick="skip()"><div id="txt"></div><div id="aux"></div><div class="row" id="btns"></div></div>
 
@@ -681,6 +706,30 @@ function startBackgroundSong(){
   window.ninaBackgroundAudio.play().catch(function(err){
     console.warn("Music blocked:",err.name);
   });
+}
+
+// ---- ideas page. ✏️ your list goes here
+var ideas=[
+  "Go on random car rides, just blastnig music, no need to ever go back.",   
+  "Binge watch all Harry Potter moves, all eight parts at once.",   
+  "Get iced coffee everytime we meet, and try new places and find our favorites.",   
+  "Get each other litte harry potter gifts.",   
+  "Listen to all your favorite music artists, Jeff Buckley, George Michael, Sade, Tory Lanez and Ivan Corenjo and so much more...",   
+  "Go to a horror house and lend you my arm to cling on to.",   
+  "Go on late night walks, talking about absolutely everything and nothing.",   
+  "Watch sunsets/sunrises somewhere nice while listening to music.",   
+  "Just making ordinary days feeel special, nothing has to ever be planned."
+];
+var ideaAt=0;
+function openIdeas(){clearInterval(heartTimer);$("ideas").style.display="flex"}
+function showIdea(n){
+  ideaAt=Math.max(0,Math.min(ideas.length-1,n));
+  $("ideaStart").style.display="none";
+  $("ideaNav").style.display="flex";
+  $("ideaText").textContent=ideas[ideaAt];
+  $("ideaCount").textContent=(ideaAt+1)+" / "+ideas.length;
+  $("ideaBack").disabled=ideaAt===0;
+  $("ideaNext").disabled=ideaAt===ideas.length-1;
 }
 </script>
 </body>
