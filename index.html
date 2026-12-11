@@ -320,14 +320,14 @@ body.dateon #rain,body.dateon #opening,body.dateon .moon,body.dateon > .layer,bo
     <g fill="#f5a7c8"><circle cx="80" cy="612" r="8"/><circle cx="72" cy="619" r="7"/><circle cx="88" cy="619" r="7"/><circle cx="308" cy="612" r="8"/><circle cx="300" cy="619" r="7"/><circle cx="316" cy="619" r="7"/></g>
   </svg>
   <div id="hearts"></div>
-  <div id="dateIntro" class="date-copy"><div class="date-copy-main">WAITTT!! THE ADVENTURE ISN'T OVER YET!! 🎉</div><div>I saved one more surprise just for you…</div></div>
-  <div id="dateQuestion" class="date-copy" style="display:none"><div class="date-copy-main">Nina, will you let me take you on an actual date? 🌹</div><div class="date-actions"><button class="yes" id="yes" onclick="yes()">OBVIOUSLY YES!! 💕</button><button class="no" id="no" onclick="no()">No</button></div><div id="dateAux" class="date-aux"></div></div>
-  <div id="dateAccepted" class="date-copy" style="display:none"><div class="date-copy-main">WOOHOOO!! SHE SAID YES!! 🎉💖</div><div>Text me and we'll pick a day and a place!</div><button class="btn" onclick="openIdeas()">One more thing… 📽️</button></div>
+  <div id="dateIntro" class="date-copy"><div class="date-copy-main">WAITTT!! THE ADVENTURE ISN'T OVER YET!! 🎉</div><div>I saved one more surprise just for YOUUU…</div></div>
+  <div id="dateQuestion" class="date-copy" style="display:none"><div class="date-copy-main">NINA, will you let me take you on an actual date? 🌹</div><div class="date-actions"><button class="yes" id="yes" onclick="yes()">OBVIOUSLY YES!! 💕</button><button class="no" id="no" onclick="no()">No</button></div><div id="dateAux" class="date-aux"></div></div>
+  <div id="dateAccepted" class="date-copy" style="display:none"><div class="date-copy-main">WOOHOOO!! SHE SAID YES!! 🎉💖</div><div>Text me and let's pick a day and a place!</div><button class="btn" onclick="openIdeas()">One last thing… 📽️</button></div>
 </div>
 <div id="ideas">
   <div class="board">
     <div id="ideaText">And here are some ideas of things we could do together… do you want to seeee? 👀</div>
-    <button class="btn" id="ideaStart" onclick="showIdea(0)" style="margin-top:16px">Show me ✨</button>
+    <button class="btn" id="ideaStart" onclick="showIdea(0)" style="margin-top:16px">Show meeee ✨</button>
   </div>
   <div class="beam"></div>
   <div class="projector"></div>
@@ -347,14 +347,14 @@ body.dateon #rain,body.dateon #opening,body.dateon .moon,body.dateon > .layer,bo
 var L = {
   go:    "Allons-y vers le sud de la France ! ☀️🌴",
   bags:  "Want me to help u carry your bags?",
-  shark: "Nina, behind you!! 🦈"
+  shark: "Nina, looook behind you!! 🦈"
 };
 
 var intro = [
-  "Psst NINAAA, I have a little surprise for you 🎁",
-  "…but before we get going let me just give you a heads up of what’s going on",
-  "So we haven’t really met or we kinda did. I saw you at a Halloween party, the one that got canceled three times that same day. We had one small conversation and I thought you seemed really cool, and super cute",
-  "So I decided to skip the awkward small talk. Today, I’ll be your driver and I’m taking you to a secret destination. You’ll see why soon enough",
+  "Psst NINAAA, I made a little surprise for you 🎁",
+  "…but before we get going let me just give you a heads up of what’s going on, ur prolly lost. I know 😭",
+  "So we haven’t really met or we kinda did. I saw you at a Halloween party. We had one small conversation and I thought you seemed really cool, and super cute",
+  "Sooo... I decided to skip the awkward small talk. Today, I’ll be your driver and I’m taking you to a secret destination. You’ll see why just be patient",
 ];
 var noLines = ["Hmm are you sure?","Give it another thought…","You won’t lose anything!","Trust me I’m a decent pool player :)","Last chance","Final chance","Allez !"];
 
@@ -615,7 +615,7 @@ function pick(me){
       },5,drinkLine);
     },3200);
   };
-  if(me)go();else{say("YUMM IMMA GET THE SAME!!!!");setTimeout(go,1600)}
+  if(me)go();else{say("OUH NICE CHOICE IMMA GET THE SAME!!!!");setTimeout(go,1600)}
 }
 function enter(){
   hide();clearInterval(walkTimer);B.classList.add("in");
@@ -627,7 +627,7 @@ function shoot(){
   setTimeout(function(){cb.style.transition="transform .9s ease-out";cb.style.transform="translate(156px,-23px)"},160);
   setTimeout(function(){
     cb.style.transition="transform .7s ease-out";cb.style.transform="translate(102px,8px)";cue.style.transform="translate(0,0)";
-    say("Dayum, no where close to where I am 😏",'<button class="btn" onclick="myShot()">My turn </button>');
+    say("Dayum, no where close to how good I am 😏",'<button class="btn" onclick="myShot()">My turn </button>');
   },1100);
 }
 function myShot(){
