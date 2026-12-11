@@ -561,7 +561,7 @@ function goBeach(){
 }
 function dip(){
   hide();B.classList.add("dipon");
-  say("*whispers* Jesus, what does she carry in those bags!");
+  say("*whispers* hell naw, what does she carry in those bags!");
   setTimeout(function(){
     B.classList.add("sharkon");
     say(L.shark,'<button class="btn" onclick="save(1)">Save Nina</button><button class="btn" onclick="save(0)">Eat Nina</button>');
@@ -570,7 +570,7 @@ function dip(){
 // both buttons end with the shark chased off, then the change to Paris
 function save(x){
   B.classList.remove("sharkon");B.classList.add("sharkoff");
-  say(x?"Got you! Not a chance 🦸":"Haha😈 nice try, not happening 🦸");
+  say(x?"Got youuu! you aint going no where 🤪":"Haha😈 nice try, not happening buddy 😬");
   setTimeout(swap,3000);
 }
 // flash: outfits + car switch to the classic night car in Paris
@@ -627,7 +627,7 @@ function shoot(){
   setTimeout(function(){cb.style.transition="transform .9s ease-out";cb.style.transform="translate(156px,-23px)"},160);
   setTimeout(function(){
     cb.style.transition="transform .7s ease-out";cb.style.transform="translate(102px,8px)";cue.style.transform="translate(0,0)";
-    say("Hehe, not as skilled as I am 😏",'<button class="btn" onclick="myShot()">My turn </button>');
+    say("Dayum, no where close to where I am 😏",'<button class="btn" onclick="myShot()">My turn </button>');
   },1100);
 }
 function myShot(){
@@ -649,22 +649,7 @@ function ask(){
 }
 
 // ---- floating hearts in the date scene
-var heartTimer=null;
-function startHearts(){
-  clearInterval(heartTimer);   // never run two timers at once
-  heartTimer=setInterval(function(){
-    var h=document.createElement("div");
-    h.className="heart";
-    h.textContent=["💖","💕","✨","🌹"][Math.floor(Math.random()*4)];   // random emoji
-    h.style.left=Math.random()*100+"%";                                // random spot along the bottom
-    h.style.fontSize=(14+Math.random()*16)+"px";                       // random size
-    h.style.setProperty("--hx",(Math.random()*60-30)+"px");            // gentle sideways drift
-    var dur=5+Math.random()*3;                                         // 5 to 8 seconds to float up
-    h.style.animationDuration=dur+"s";
-    $("hearts").appendChild(h);
-    setTimeout(function(){h.remove()},dur*1000+100);                   // clean up after it fades
-  },600);
-}
+
 var tries=0,ys=1;
 function beginKneel(){
   $("dateIntro").style.display="none";
