@@ -649,6 +649,24 @@ function ask(){
 }
 
 // ---- floating hearts in the date scene
+var heartTimer=null;
+function startHearts(){
+  clearInterval(heartTimer);   // never run two timers at once
+  heartTimer=setInterval(function(){
+    var h=document.createElement("div");
+    h.className="heart";
+    // pick a random emoji from the list (works for any list length)
+    var hearts=["💖","💕","✨","🌹","💗","💘","🥰","🌷","🌸","⭐","🦋","💞"];
+    h.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+    h.style.left=Math.random()*100+"%";                                // random spot along the bottom
+    h.style.fontSize=(14+Math.random()*16)+"px";                       // random size
+    h.style.setProperty("--hx",(Math.random()*60-30)+"px");            // gentle sideways drift
+    var dur=5+Math.random()*3;                                         // 5 to 8 seconds to float up
+    h.style.animationDuration=dur+"s";
+    $("hearts").appendChild(h);
+    setTimeout(function(){h.remove()},dur*1000+100);                   // clean up after it fades
+  },600);
+}
 
 var tries=0,ys=1;
 function beginKneel(){
